@@ -1,0 +1,112 @@
+---
+import Icon from './Icon.astro';
+
+const pillars = [
+  {
+    icon: 'recycle',
+    title: 'Materiales sustentables',
+    text: 'Elegimos maderas de origen responsable, materiales reciclados y de bajo impacto ambiental.',
+  },
+  {
+    icon: 'sun',
+    title: 'Eficiencia energética',
+    text: 'Orientación, aislación y luz natural para reducir el consumo sin resignar confort.',
+  },
+  {
+    icon: 'tree',
+    title: 'Integración con la naturaleza',
+    text: 'Especies nativas, agua responsable y espacios donde el verde es parte del diseño.',
+  },
+  {
+    icon: 'home',
+    title: 'Diseño responsable',
+    text: 'Proyectos que duran: pensados para crecer, adaptarse y envejecer con dignidad.',
+  },
+];
+---
+
+<section id="sustentabilidad" class="section section--dark">
+  <div class="container">
+    <div class="sustainability__heading">
+      <p class="eyebrow">Diseño sustentable</p>
+      <h2>El verde no es un color, es una forma de pensar</h2>
+      <p class="lead">
+        Cada proyecto nace con la pregunta: ¿cómo diseñamos mejor para las
+        personas y para el planeta? Así respondemos.
+      </p>
+    </div>
+
+    <ul class="sustainability__grid">
+      {
+        pillars.map((pillar) => (
+          <li class="sustainability__card">
+            <span class="sustainability__icon" aria-hidden="true">
+              <Icon name={pillar.icon} size={26} />
+            </span>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .sustainability__heading {
+    max-width: var(--container-narrow);
+    margin-bottom: var(--space-5);
+  }
+
+  .sustainability__heading h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .sustainability__grid {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .sustainability__card {
+    padding: var(--space-4);
+    background-color: rgb(242 239 230 / 0.06);
+    border: 1px solid rgb(242 239 230 / 0.14);
+    border-radius: var(--radius-md);
+  }
+
+  .sustainability__icon {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-sage-500);
+    color: var(--color-olive-900);
+  }
+
+  .sustainability__card h3 {
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    margin-bottom: var(--space-1);
+  }
+
+  .sustainability__card p {
+    color: var(--color-sage-200);
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 48rem) {
+    .sustainability__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .sustainability__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

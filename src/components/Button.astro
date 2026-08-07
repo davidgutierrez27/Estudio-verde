@@ -1,0 +1,83 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'on-dark';
+  external?: boolean;
+  withIcon?: 'whatsapp' | 'mail' | 'instagram' | 'arrow-right';
+}
+
+const { href, variant = 'primary', external = false, withIcon } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'btn',
+    variant === 'primary' && 'btn--primary',
+    variant === 'secondary' && 'btn--secondary',
+    variant === 'on-dark' && 'btn--on-dark',
+  ]}
+  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+>
+  {withIcon && <Icon name={withIcon} size={18} />}
+  <slot />
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-height: 3rem;
+    padding: 0.65rem 1.5rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    border: 0;
+    transition:
+      background-color var(--transition),
+      color var(--transition),
+      transform var(--transition);
+  }
+
+  .btn--primary {
+    background-color: var(--color-accent);
+    color: var(--color-text-on-dark);
+  }
+
+  .btn--primary:hover {
+    background-color: var(--color-accent-hover);
+  }
+
+  .btn--secondary {
+    background-color: transparent;
+    color: var(--color-accent);
+    box-shadow: inset 0 0 0 1.5px var(--color-accent);
+  }
+
+  .btn--secondary:hover {
+    background-color: var(--color-sage-200);
+  }
+
+  .btn--on-dark {
+    background-color: var(--color-beige-100);
+    color: var(--color-olive-900);
+  }
+
+  .btn--on-dark:hover {
+    background-color: var(--color-sage-200);
+  }
+
+  @media (min-width: 48rem) {
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+  }
+</style>

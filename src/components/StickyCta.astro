@@ -1,0 +1,57 @@
+---
+import { contact } from '../site';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+---
+
+<div class="sticky-cta" role="region" aria-label="Contacto rápido">
+  <Button
+    href={`https://wa.me/${contact.whatsapp}`}
+    variant="primary"
+    external
+    withIcon="whatsapp"
+  >
+    Consultar por WhatsApp
+  </Button>
+  <a
+    class="sticky-cta__mail"
+    href={`mailto:${contact.email}`}
+    aria-label="Enviar un email"
+  >
+    <Icon name="mail" size={22} />
+  </a>
+</div>
+
+<style>
+  .sticky-cta {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2) var(--space-2);
+    background: linear-gradient(
+      to top,
+      rgb(247 245 238 / 0.98) 70%,
+      rgb(247 245 238 / 0)
+    );
+  }
+
+  .sticky-cta__mail {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    min-height: 3rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-olive-900);
+    color: var(--color-beige-100);
+  }
+
+  @media (min-width: 48rem) {
+    .sticky-cta {
+      display: none;
+    }
+  }
+</style>

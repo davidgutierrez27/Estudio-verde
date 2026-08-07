@@ -1,0 +1,155 @@
+---
+import { Image } from 'astro:assets';
+import Button from './Button.astro';
+import { contact, site } from '../site';
+import heroImage from '../assets/hero.jpg';
+---
+
+<section id="inicio" class="hero">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="eyebrow">Arquitectura &amp; Paisajismo · Rosario</p>
+      <h1>
+        Diseñamos espacios que <em>respiran</em>, para vivir en armonía con la
+        naturaleza
+      </h1>
+      <p class="lead">
+        En {site.name} creamos casas, jardines y locales comerciales con diseño
+        cálido, sustentable y pensado para tu forma de vivir.
+      </p>
+      <div class="hero__actions">
+        <Button
+          href={`https://wa.me/${contact.whatsapp}`}
+          variant="primary"
+          external
+          withIcon="whatsapp"
+        >
+          Contanos tu proyecto
+        </Button>
+        <Button href="#proyectos" variant="secondary" withIcon="arrow-right">
+          Ver proyectos
+        </Button>
+      </div>
+      <ul class="hero__points" aria-label="Qué ofrecemos">
+        <li>Arquitectura y remodelaciones</li>
+        <li>Jardines, terrazas y patios</li>
+        <li>Diseño sustentable</li>
+      </ul>
+    </div>
+
+    <figure class="hero__figure">
+      <Image
+        src={heroImage}
+        alt="Proyecto de Estudio Verde: arquitectura de líneas simples integrada con vegetación natural"
+        width={960}
+        widths={[480, 720, 960]}
+        sizes="(min-width: 1024px) 44vw, 92vw"
+        quality={80}
+        class="hero__image"
+      />
+      <figcaption class="hero__caption">
+        <span class="hero__caption-dot" aria-hidden="true"></span>
+        Estudios en Rosario, con cita previa
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .hero h1 {
+    margin-bottom: var(--space-3);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--color-olive-600);
+  }
+
+  .hero .lead {
+    max-width: 34rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+  }
+
+  .hero__points {
+    display: grid;
+    gap: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .hero__points li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero__points li::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background-color: var(--color-sage-500);
+  }
+
+  .hero__figure {
+    margin: 0;
+  }
+
+  .hero__image {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hero__caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .hero__caption-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--color-olive-600);
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
+      padding-block: var(--space-7) var(--space-8);
+    }
+
+    .hero__grid {
+      grid-template-columns: 1.1fr 1fr;
+      gap: var(--space-6);
+    }
+
+    .hero__figure {
+      justify-self: end;
+      width: 90%;
+    }
+  }
+</style>

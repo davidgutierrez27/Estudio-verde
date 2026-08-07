@@ -1,0 +1,130 @@
+---
+import { Image } from 'astro:assets';
+import { team } from '../site';
+import sobreImage from '../assets/sobre-nosotros.jpg';
+---
+
+<section id="nosotros" class="section section--alt">
+  <div class="container about__grid">
+    <figure class="about__figure">
+      <Image
+        src={sobreImage}
+        alt="Equipo de Estudio Verde junto a un proyecto en obra"
+        width={640}
+        quality={80}
+        sizes="(min-width: 1024px) 44vw, 92vw"
+        class="about__image"
+      />
+    </figure>
+
+    <div class="about__content">
+      <p class="eyebrow">Sobre nosotros</p>
+      <h2>Un estudio de arquitectura y paisajismo que piensa en verde</h2>
+      <p>
+        Somos un estudio de Rosario dedicado a la arquitectura y el paisajismo.
+        Creemos que un buen diseño mejora la vida de las personas y del entorno
+        que las rodea.
+      </p>
+      <p>
+        Trabajamos de forma cercana y transparente: escuchamos, proponemos y
+        acompañamos cada proyecto desde el primer boceto hasta el último
+        detalle. La sustentabilidad no es un extra, es parte de nuestra forma de
+        diseñar.
+      </p>
+
+      <ul class="about__team" aria-label="Equipo">
+        {
+          team.map((member) => (
+            <li class="about__member">
+              <span class="about__member-avatar" aria-hidden="true">
+                {member.name.charAt(0)}
+              </span>
+              <div>
+                <p class="about__member-name">{member.name}</p>
+                <p class="about__member-role">{member.role}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__grid {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .about__figure {
+    margin: 0;
+  }
+
+  .about__image {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .about__content h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  .about__content > p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  .about__team {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .about__member {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .about__member-avatar {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--color-olive-800);
+    color: var(--color-beige-100);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+
+  .about__member-name {
+    font-weight: 600;
+  }
+
+  .about__member-role {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 64rem) {
+    .about__grid {
+      grid-template-columns: 1fr 1.1fr;
+      gap: var(--space-6);
+    }
+
+    .about__figure {
+      order: -1;
+    }
+  }
+</style>

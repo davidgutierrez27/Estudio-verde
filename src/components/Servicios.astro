@@ -1,0 +1,183 @@
+---
+import Icon from './Icon.astro';
+
+const services = [
+  {
+    group: 'Arquitectura y obra',
+    items: [
+      {
+        icon: 'ruler-compass',
+        title: 'Arquitectura',
+        text: 'Proyectos de viviendas y espacios nuevos, diseñados a tu medida.',
+      },
+      {
+        icon: 'hammer',
+        title: 'Remodelaciones',
+        text: 'Transformamos y renovamos tu casa para que acompañe tu vida actual.',
+      },
+      {
+        icon: 'storefront',
+        title: 'Locales Comerciales',
+        text: 'Espacios comerciales que comunican tu marca y mejoran la experiencia.',
+      },
+    ],
+  },
+  {
+    group: 'Paisajismo y exteriores',
+    items: [
+      {
+        icon: 'tree',
+        title: 'Paisajismo',
+        text: 'Proyectos integrales que conectan arquitectura y entorno natural.',
+      },
+      {
+        icon: 'flower',
+        title: 'Jardines',
+        text: 'Jardines diseñados con especies nativas y de bajo consumo de agua.',
+      },
+      {
+        icon: 'sun',
+        title: 'Terrazas',
+        text: 'Terrazas que suman verde, sombra y espacios de encuentro.',
+      },
+      {
+        icon: 'fence',
+        title: 'Patios',
+        text: 'Patios pensados para disfrutar el aire libre todo el año.',
+      },
+    ],
+  },
+];
+---
+
+<section id="servicios" class="section">
+  <div class="container">
+    <div class="services__heading">
+      <p class="eyebrow">Servicios</p>
+      <h2>Arquitectura y paisajismo, un mismo estudio</h2>
+      <p class="lead">
+        Diseñamos tanto el interior como el exterior: un espacio funciona mejor
+        cuando la casa y su entorno se piensan juntos.
+      </p>
+    </div>
+
+    {
+      services.map((group) => (
+        <div class="services__group">
+          <h3 class="services__group-title">{group.group}</h3>
+          <ul
+            class:list={[
+              'services__grid',
+              group.items.length === 3 && 'services__grid--3',
+              group.items.length === 4 && 'services__grid--4',
+            ]}
+          >
+            {group.items.map((service) => (
+              <li class="card">
+                <span class="card__icon" aria-hidden="true">
+                  <Icon name={service.icon} size={24} />
+                </span>
+                <h4>{service.title}</h4>
+                <p>{service.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .services__heading {
+    max-width: var(--container-narrow);
+    margin-bottom: var(--space-5);
+  }
+
+  .services__heading h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .services__group {
+    margin-bottom: var(--space-6);
+  }
+
+  .services__group:last-child {
+    margin-bottom: 0;
+  }
+
+  .services__group-title {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-olive-800);
+    margin-bottom: var(--space-3);
+  }
+
+  .services__grid {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .card {
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition:
+      border-color var(--transition),
+      box-shadow var(--transition),
+      transform var(--transition);
+  }
+
+  .card:hover {
+    border-color: var(--color-sage-300);
+    box-shadow: var(--shadow-md);
+  }
+
+  .card__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-sage-200);
+    color: var(--color-olive-800);
+  }
+
+  .card h4 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-1);
+  }
+
+  .card p {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 48rem) {
+    .services__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .services__grid--3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .services__grid--4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+  }
+</style>

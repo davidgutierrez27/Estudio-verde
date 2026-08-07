@@ -1,0 +1,112 @@
+---
+const steps = [
+  {
+    title: 'Escuchamos tu idea',
+    text: 'Una primera charla para conocer el espacio, tus necesidades y cómo querés vivir ese lugar.',
+  },
+  {
+    title: 'Diseñamos la propuesta',
+    text: 'Bocetos, planos y una selección de materiales cálidos y sustentables, pensados para vos.',
+  },
+  {
+    title: 'Planificamos cada etapa',
+    text: 'Organizamos plazos y tareas de forma clara, coordinando obra, interior y paisajismo.',
+  },
+  {
+    title: 'Acompañamos la realización',
+    text: 'Seguimiento cercano en cada etapa, hasta el último detalle. Tu proyecto, en buenas manos.',
+  },
+];
+---
+
+<section id="proceso" class="section section--alt">
+  <div class="container">
+    <div class="process__heading">
+      <p class="eyebrow">Nuestro proceso</p>
+      <h2>Cómo trabajamos</h2>
+      <p class="lead">
+        Un camino simple y transparente, de la primera idea al resultado final.
+      </p>
+    </div>
+
+    <ol class="process__list">
+      {
+        steps.map((step, index) => (
+          <li class="process__step">
+            <span class="process__number" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process__heading {
+    max-width: var(--container-narrow);
+    margin-bottom: var(--space-5);
+  }
+
+  .process__heading h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .process__list {
+    display: grid;
+    gap: var(--space-3);
+    counter-reset: step;
+  }
+
+  .process__step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .process__number {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--color-sage-500);
+  }
+
+  .process__step h3 {
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    margin-bottom: var(--space-1);
+  }
+
+  .process__step p {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 48rem) {
+    .process__list {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .process__list {
+      grid-template-columns: repeat(4, 1fr);
+      align-items: start;
+    }
+
+    .process__step {
+      min-height: 100%;
+    }
+  }
+</style>

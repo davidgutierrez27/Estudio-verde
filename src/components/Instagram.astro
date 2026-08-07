@@ -1,0 +1,60 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { contact } from '../site';
+---
+
+<section class="section section--instagram">
+  <div class="container instagram__inner">
+    <span class="instagram__icon" aria-hidden="true">
+      <Icon name="instagram" size={40} />
+    </span>
+    <h2>Seguinos en Instagram</h2>
+    <p class="lead">
+      Proyectos en proceso, ideas de diseño y verde para inspirar el tuyo.
+      Muchas consultas nos llegan por ahí: escribinos y te respondemos.
+    </p>
+    <Button
+      href={contact.instagramUrl}
+      variant="primary"
+      external
+      withIcon="instagram"
+    >
+      Seguir a {contact.instagram}
+    </Button>
+  </div>
+</section>
+
+<style>
+  .section--instagram {
+    padding-block: var(--space-6);
+    background-color: var(--color-sand-200);
+  }
+
+  .instagram__inner {
+    max-width: var(--container-narrow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-2);
+  }
+
+  .instagram__icon {
+    color: var(--color-olive-700);
+  }
+
+  .instagram__inner h2 {
+    margin-top: var(--space-1);
+  }
+
+  .instagram__inner .lead {
+    margin-bottom: var(--space-3);
+  }
+
+  @media (min-width: 48rem) {
+    .section--instagram {
+      padding-block: var(--space-7);
+    }
+  }
+</style>

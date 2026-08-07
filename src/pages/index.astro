@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import SobreNosotros from '../components/SobreNosotros.astro';
+import Servicios from '../components/Servicios.astro';
+import Proceso from '../components/Proceso.astro';
+import Portfolio from '../components/Portfolio.astro';
+import Sustentabilidad from '../components/Sustentabilidad.astro';
+import Instagram from '../components/Instagram.astro';
+import Contacto from '../components/Contacto.astro';
+import { site } from '../site';
+---
+
+<Layout title={`${site.name} · Arquitectura y Paisajismo en Rosario`} description={site.description}>
+  <Hero />
+  <SobreNosotros />
+  <Servicios />
+  <Proceso />
+  <Portfolio />
+  <Sustentabilidad />
+  <Instagram />
+  <Contacto />
+</Layout>

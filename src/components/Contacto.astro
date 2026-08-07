@@ -1,0 +1,393 @@
+---
+import Icon from './Icon.astro';
+import { contact, site } from '../site';
+---
+
+<section id="contacto" class="section section--alt">
+  <div class="container">
+    <div class="contact__heading">
+      <p class="eyebrow">Contacto</p>
+      <h2>Hablemos de tu proyecto</h2>
+      <p class="lead">
+        Contanos qué tenés en mente y te respondemos a la brevedad. Todas las
+        consultas, en un solo lugar.
+      </p>
+    </div>
+
+    <div class="contact__grid">
+      <div>
+        <ul class="contact__channels">
+          <li>
+            <a
+              class="channel channel--whatsapp"
+              href={`https://wa.me/${contact.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="channel__icon" aria-hidden="true">
+                <Icon name="whatsapp" size={24} />
+              </span>
+              <span>
+                <span class="channel__label">WhatsApp</span>
+                <span class="channel__value">Respuesta rápida</span>
+              </span>
+              <Icon name="arrow-right" size={20} />
+            </a>
+          </li>
+          <li>
+            <a class="channel" href={`mailto:${contact.email}`}>
+              <span class="channel__icon" aria-hidden="true">
+                <Icon name="mail" size={24} />
+              </span>
+              <span>
+                <span class="channel__label">Email</span>
+                <span class="channel__value">{contact.email}</span>
+              </span>
+              <Icon name="arrow-right" size={20} />
+            </a>
+          </li>
+          <li>
+            <a
+              class="channel"
+              href={contact.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="channel__icon" aria-hidden="true">
+                <Icon name="instagram" size={24} />
+              </span>
+              <span>
+                <span class="channel__label">Instagram</span>
+                <span class="channel__value">{contact.instagram}</span>
+              </span>
+              <Icon name="arrow-right" size={20} />
+            </a>
+          </li>
+        </ul>
+
+        <p class="contact__location">
+          <Icon name="map-pin" size={18} />
+          {site.location}
+        </p>
+      </div>
+
+      <form class="contact__form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="form-name">Nombre</label>
+          <input
+            id="form-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            aria-describedby="form-name-hint"
+          />
+          <p class="field__error" id="form-name-hint" hidden>
+            Ingresá tu nombre.
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="form-email">Email</label>
+          <input
+            id="form-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            aria-describedby="form-email-hint"
+          />
+          <p class="field__error" id="form-email-hint" hidden>
+            Ingresá un email válido.
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="form-topic">¿Qué te gustaría hacer?</label>
+          <select id="form-topic" name="topic">
+            <option value="Arquitectura">Arquitectura</option>
+            <option value="Remodelación">Remodelación</option>
+            <option value="Local comercial">Local comercial</option>
+            <option value="Jardín, terraza o patio">Jardín, terraza o patio</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="form-message">Contanos tu idea</label>
+          <textarea
+            id="form-message"
+            name="message"
+            rows="5"
+            required
+            aria-describedby="form-message-hint"
+          ></textarea>
+          <p class="field__error" id="form-message-hint" hidden>
+            Escribí unas líneas sobre tu proyecto.
+          </p>
+        </div>
+
+        <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+
+        <button type="submit" class="form__submit">
+          Enviar consulta
+        </button>
+        <p class="form__note">
+          Al enviar se abre WhatsApp con tu consulta lista para mandar. También
+          podés escribirnos directo por
+          <a href={`mailto:${contact.email}`}>email</a>.
+        </p>
+      </form>
+
+      <noscript>
+        <p class="form__note">
+          Para escribirnos activá JavaScript o usá
+          <a
+            href={`https://wa.me/${contact.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >WhatsApp</a
+          >
+          o
+          <a href={`mailto:${contact.email}`}>email</a>.
+        </p>
+      </noscript>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ whatsappNumber: contact.whatsapp }} is:inline>
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+
+  function showError(field) {
+    const hint = document.getElementById(`${field.id}-hint`);
+    field.setAttribute('aria-invalid', 'true');
+    hint.hidden = false;
+    hint.focus();
+  }
+
+  function clearError(field) {
+    const hint = document.getElementById(`${field.id}-hint`);
+    field.removeAttribute('aria-invalid');
+    hint.hidden = true;
+  }
+
+  form.querySelectorAll('input, textarea').forEach((field) => {
+    field.addEventListener('input', () => {
+      clearError(field);
+    });
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const name = form.elements.namedItem('name');
+    const email = form.elements.namedItem('email');
+    const message = form.elements.namedItem('message');
+    const topic = form.elements.namedItem('topic').value;
+
+    let valid = true;
+    if (!name.value.trim()) {
+      showError(name);
+      valid = false;
+    }
+    if (!email.value.trim() || !email.checkValidity()) {
+      showError(email);
+      valid = false;
+    }
+    if (!message.value.trim()) {
+      showError(message);
+      valid = false;
+    }
+    if (!valid) return;
+
+    const text = [
+      `Hola Estudio Verde, soy ${name.value.trim()}.`,
+      `Me interesa: ${topic}.`,
+      message.value.trim(),
+      `Mi email: ${email.value.trim()}.`,
+    ].join('\n');
+
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+    status.textContent = 'Abrimos WhatsApp para que envíes tu consulta.';
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+</script>
+
+<style>
+  .contact__heading {
+    max-width: var(--container-narrow);
+    margin-bottom: var(--space-5);
+  }
+
+  .contact__heading h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .contact__grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .contact__channels {
+    display: grid;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
+  .channel {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    text-decoration: none;
+    transition:
+      border-color var(--transition),
+      box-shadow var(--transition);
+  }
+
+  .channel:hover {
+    border-color: var(--color-sage-300);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .channel > svg:last-child {
+    margin-left: auto;
+    color: var(--color-olive-600);
+  }
+
+  .channel__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-sage-200);
+    color: var(--color-olive-800);
+  }
+
+  .channel--whatsapp .channel__icon {
+    background-color: var(--color-olive-700);
+    color: var(--color-beige-100);
+  }
+
+  .channel__label,
+  .channel__value {
+    display: block;
+  }
+
+  .channel__label {
+    font-weight: 600;
+  }
+
+  .channel__value {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .contact__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  .contact__form {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .field label {
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--color-text);
+    background-color: var(--color-bg-alt);
+    border: 1.5px solid var(--color-sand-300);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition);
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--color-olive-600);
+  }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+  .field__error {
+    font-size: var(--text-sm);
+    color: #9c2f2f;
+    font-weight: 600;
+  }
+
+  .field__error[hidden] {
+    display: none;
+  }
+
+  .form__submit {
+    min-height: 3rem;
+    padding: 0.65rem 1.5rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-accent);
+    color: var(--color-text-on-dark);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition);
+  }
+
+  .form__submit:hover {
+    background-color: var(--color-accent-hover);
+  }
+
+  .form__status {
+    min-height: 1.5rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-olive-700);
+  }
+
+  .form__note {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 64rem) {
+    .contact__grid {
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--space-6);
+      align-items: start;
+    }
+  }
+</style>
